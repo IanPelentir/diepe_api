@@ -10,6 +10,7 @@ import '../../utils/http_responses.dart';
 const Set<String> _allowedCategorias = {
   'MEDICAMENTO',
   'VACINA',
+  'MATERIAL DE APLICACAO',
   'RACAO',
   'SUPLEMENTO',
 };
@@ -59,6 +60,15 @@ class _ValidatedInsumoInput {
   };
 }
 
+String? _normalizarCategoria(dynamic rawCategoria) {
+  if (rawCategoria is! String) return null;
+  final upper = rawCategoria.trim().toUpperCase();
+  if (upper.isEmpty) return null;
+  if (upper == 'RAÇÃO') return 'RACAO';
+  if (upper == 'MATERIAIS DE APLICACAO') return 'MATERIAL DE APLICACAO';
+  return upper;
+}
+
 Future<(_ValidatedInsumoInput?, Response?)> _parseAndValidateInsumo(
     Request request,
     ) async {
@@ -102,15 +112,13 @@ Future<(_ValidatedInsumoInput?, Response?)> _parseAndValidateInsumo(
     );
   }
 
-  final rawCategoria = decoded['categoria'];
-  final categoria =
-  rawCategoria is String ? rawCategoria.trim().toUpperCase() : null;
+  final categoria = _normalizarCategoria(decoded['categoria']);
   if (categoria == null || !_allowedCategorias.contains(categoria)) {
     return (
     null,
     badRequest(
       'Valor inválido para o campo "categoria"',
-      'Valores aceitos: MEDICAMENTO, VACINA, RACAO ou SUPLEMENTO.',
+      'Valores aceitos: MEDICAMENTO, VACINA, MATERIAL DE APLICACAO, RACAO ou SUPLEMENTO.',
     ),
     );
   }
