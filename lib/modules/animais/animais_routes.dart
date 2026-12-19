@@ -57,15 +57,15 @@ class _ValidatedAnimalInput {
   });
 
   Map<String, dynamic> toSqlParameters({int? id}) => {
-        if (id != null) 'id': id,
-        'brinco': brinco,
-        'nome': nome,
-        'sexo': sexo,
-        'categoria': categoria,
-        'raca': raca,
-        'data_nascimento': dataNascimento,
-        'status': status,
-      };
+    'id': ?id,
+    'brinco': brinco,
+    'nome': nome,
+    'sexo': sexo,
+    'categoria': categoria,
+    'raca': raca,
+    'data_nascimento': dataNascimento,
+    'status': status,
+  };
 }
 
 /// Faz o parse e validação completa do payload JSON de animal (POST/PUT).
